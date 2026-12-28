@@ -7,6 +7,7 @@ const ENGINE_ROOT = "/home/pyodide/orbix-engine";
 const OTHER_KIND = "__other__";
 const SAMPLE_APPLICATION_DATE = "2027-01-15";
 const STEP_COUNT = 4;
+const FETCH_ATTEMPTS = 3;
 
 const STATUS_ORDER = ["applicable", "conditional", "unresolved", "outside", "inapplicable"];
 const STATUS_LABELS = {
@@ -122,9 +123,21 @@ function setStatus(state, text) {
 }
 
 async function fetchText(path) {
-  const response = await fetch(path, { cache: "no-cache" });
-  if (!response.ok) throw new Error(`Could not load ${path} (HTTP ${response.status}).`);
-  return response.text();
+  // Retry network errors and HTTP 5xx, which GitHub Pages can return briefly; other errors are permanent.
+  for (let attempt = 1; ; attempt += 1) {
+    let transient = true;
+    let failure;
+    try {
+      const response = await fetch(path, { cache: "no-cache" });
+      if (response.ok) return await response.text();
+      transient = response.status >= 500;
+      failure = `HTTP ${response.status}`;
+    } catch (error) {
+      failure = error.message || String(error);
+    }
+    if (!transient || attempt >= FETCH_ATTEMPTS) throw new Error(`Could not load ${path} (${failure}).`);
+    await new Promise((resolve) => setTimeout(resolve, 500 * attempt));
+  }
 }
 
 function loadScript(src, integrity) {
