@@ -5,7 +5,9 @@
     "orbix/database_safety.py",
     "orbix/domain.py",
     "orbix/dossier.py",
+    "orbix/fact_extraction.py",
     "orbix/scenario.py",
+    "orbix/workflows.py",
     "data/rules.json",
     "data/sources.json",
     "data/demo_profile.json"

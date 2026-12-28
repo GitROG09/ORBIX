@@ -1,0 +1,80 @@
+{
+  "application_contexts": [
+    "new_application",
+    "existing_fbo"
+  ],
+  "kinds_of_business": [
+    "general_manufacturing",
+    "grains_cereals_pulses_milling"
+  ],
+  "schedule_1_criteria": [
+    {
+      "code": "I",
+      "name": "Dairy"
+    },
+    {
+      "code": "II",
+      "name": "Vegetable oil"
+    },
+    {
+      "code": "III",
+      "name": "Slaughter house"
+    },
+    {
+      "code": "IV",
+      "name": "Meat processing"
+    },
+    {
+      "code": "V",
+      "name": "High capacity food processing"
+    },
+    {
+      "code": "VI",
+      "name": "Export oriented unit"
+    },
+    {
+      "code": "VII",
+      "name": "Commercial importer"
+    },
+    {
+      "code": "VIII",
+      "name": "Non specified food or process"
+    },
+    {
+      "code": "IX",
+      "name": "Multi state fbo"
+    },
+    {
+      "code": "X",
+      "name": "Central government catering"
+    }
+  ],
+  "schedule_1_states": [
+    "unreviewed",
+    "applicable",
+    "not_applicable",
+    "requires_human_review"
+  ],
+  "schedule_1_reference": {
+    "title": "Food Safety and Standards (Licensing and Registration of Food Businesses) Regulations, 2011 \u2014 Compendium Version III",
+    "url": "https://www.fssai.gov.in/docs/food-law/regulations/Comp_Licensing_Registration_Version_III_04_12_2026.pdf",
+    "section": "Regulation 2.1.2(3)-(4), p. 5; Schedule 1 items I-X, p. 11"
+  },
+  "catalogue": {
+    "rules": 7,
+    "sources": 12,
+    "source_statuses": {
+      "verified": 10,
+      "pending": 2
+    },
+    "requirement_ids": [
+      "FSSAI-LR-SCHEDULE-1-CENTRAL-CANDIDATE",
+      "FSSAI-LR-REGISTRATION-TURNOVER-CANDIDATE",
+      "FSSAI-LR-STATE-LICENSE-TURNOVER-CANDIDATE",
+      "FSSAI-LR-CENTRAL-LICENSE-TURNOVER-CANDIDATE",
+      "FSSAI-LR-GRAINS-CEREALS-PULSES-MILLING-STATE-CANDIDATE",
+      "FSSAI-LR-EXISTING-FBO-MIGRATION-REVIEW",
+      "FSSAI-LR-GENERAL-MANUFACTURING-LICENSE-DOCUMENT-CHECKLIST"
+    ]
+  }
+}

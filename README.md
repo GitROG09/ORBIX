@@ -6,7 +6,7 @@
 |---|---|
 | Event | EY Techathon 7.0 · Problem Statement 3: AI for Every Business |
 | Team | KAIROS: Gitesh Patil, Vaibhavi Khilare |
-| Live demo | <https://gitrog09.github.io/ORBIX/> (once GitHub Pages is enabled; see [GitHub Pages demo](#github-pages-demo)) |
+| Live demo | <https://gitrog09.github.io/ORBIX/> (see [GitHub Pages demo](#github-pages-demo)) |
 | Full app | Runs locally with `python main.py`; see [Run locally](#run-locally) |
 
 ## Hackathon submission overview
@@ -41,15 +41,25 @@ There are two ways to see it:
 
 GitHub Pages serves static files only, so it cannot run the NiceGUI server,
 its live connection or SQLite. The site in `docs/` instead runs the unchanged
-ORBIX engine (`domain.py`, `dossier.py`, `scenario.py` and `catalog.py`, with
-the bundled rules, sources and fictional demo profile) in the browser through
-[Pyodide](https://pyodide.org/) v0.29.5 (Python 3.13). Visitors choose a
-fictional sample or enter and confirm their own answers. They then see each
-finding with its condition checks and official sources, the document
-checklist, a turnover what-if comparison, and a downloadable JSON dossier.
-Nothing is stored or sent to a server. The page needs WebAssembly and access to
-`cdn.jsdelivr.net`, which serves Pyodide (pinned with a Subresource Integrity
-hash) and its checksummed packages.
+ORBIX engine (`domain.py`, `dossier.py`, `scenario.py`, `workflows.py` and
+`catalog.py`, with the bundled rules, sources and fictional demo profile) in
+the browser through [Pyodide](https://pyodide.org/) v0.29.5 (Python 3.13).
+Visitors start from a fictional sample, which is labelled as fictional demo
+data in the form, the results and the export, or work through four steps:
+business details, financial information, the Schedule 1 screen and
+confirmation. Results lead with the overall assessment, possible pathways,
+missing information and next actions taken from the app's own clarification
+questions. Collapsible sections then give each rule's condition checks and
+official sources, and the document checklist. A turnover what-if comparison
+and a downloadable JSON dossier, labelled with the assessment date and data
+source, follow. A kind of business that the catalogue does not cover is
+reported as outside the current catalogue rather than as a regulatory
+conclusion.
+
+Nothing is stored or sent to a server. The engine loads only when the demo is
+on screen or a visitor starts the check. The first load downloads about 7.5 MB
+from `cdn.jsdelivr.net` (Pyodide, pinned with a Subresource Integrity hash, and
+its checksummed packages). The page needs WebAssembly and access to that CDN.
 
 To publish it, open the repository's **Settings → Pages**, choose **Deploy from
 a branch**, select `main` and the `/docs` folder, and save. The site appears at
@@ -64,8 +74,10 @@ python -m http.server 8000 --directory docs
 Then open <http://127.0.0.1:8000/>.
 
 The engine files in `docs/engine/` are copies. After changing any of them in
-`orbix/` or `data/`, run `python tools/sync_pages_engine.py`;
-`tests/test_pages_site.py` fails while a copy differs from its source.
+`orbix/` or `data/`, run `python tools/sync_pages_engine.py`, which also
+regenerates `docs/engine/form_metadata.json` so the form can render before the
+engine loads. `tests/test_pages_site.py` fails while a copy or the metadata is
+stale.
 
 ## About this prototype
 
@@ -715,9 +727,10 @@ information as false. Synthetic fixtures remain separate from real rules.
 - `tests/` — domain, persistence, evidence, workflow, export and GitHub Pages
   site tests.
 - `docs/` — the static GitHub Pages site. `docs/engine/` holds copies of the
-  rule engine and catalogue plus `orbix_web.py`, the bridge used in the
-  browser.
-- `tools/sync_pages_engine.py` — refreshes the engine copies in `docs/engine/`.
+  rule engine and catalogue, `orbix_web.py` (the bridge used in the browser)
+  and the generated `form_metadata.json`.
+- `tools/sync_pages_engine.py` — refreshes the engine copies and form metadata
+  in `docs/engine/`.
 
 No government submission, OCR service, external speech provider, or LLM
 integration is configured in the default build.

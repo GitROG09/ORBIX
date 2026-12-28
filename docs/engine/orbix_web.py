@@ -1,7 +1,8 @@
 """Browser bridge for the ORBIX GitHub Pages demo.
 
-It records form answers as profile facts in the same way the ORBIX app does and
-calls the unchanged ORBIX engine. It contains no regulatory logic of its own.
+It records form answers as profile facts in the same way the ORBIX app does,
+calls the unchanged ORBIX engine, and labels results that fall outside the
+catalogue's coverage. It contains no regulatory logic of its own.
 """
 
 import json
@@ -20,12 +21,22 @@ from orbix.domain import (
     Schedule1Criterion,
     Schedule1State,
 )
-from orbix.dossier import build_dossier
+from orbix.dossier import ReadinessDossier, build_dossier
 from orbix.scenario import compare_scenario
+from orbix.workflows import build_clarification_issues
 
 RULES, SOURCES = load_catalog()
 TEMPLATE = load_demo_profile()
 RULE_FIELDS = ("application_context", "application_date", "kind_of_business", "annual_turnover", "schedule_1_screen")
+COVERED_KINDS = sorted({
+    condition.value
+    for rule in RULES for condition in rule.conditions
+    if condition.field_id == "kind_of_business" and condition.operator.value == "eq"
+})
+KIND_DEPENDENT_RULES = sorted(
+    rule.requirement_id for rule in RULES
+    if any(condition.field_id == "kind_of_business" for condition in rule.conditions)
+)
 
 
 def _fact(field_id: str, value: Any, *, confirmed: bool, qualifier: str | None = None,
@@ -92,14 +103,44 @@ def _fact_summary(profile: BusinessProfile) -> dict[str, Any]:
     summary = {}
     for field_id in RULE_FIELDS:
         fact = profile.facts.get(field_id)
-        relied, _ = profile.confirmed_value(field_id)
+        # Rules read Schedule 1 through its derived match values, which need a complete screen or a confirmed match.
+        relied, _ = profile.confirmed_value("schedule_1_matches" if field_id == "schedule_1_screen" else field_id)
         summary[field_id] = {
             "value": None if fact is None else fact.value,
             "status": "missing" if fact is None or fact.value in (None, {}) else fact.status.value,
             "qualifier": None if fact is None else fact.value_qualifier,
+            "source_type": None if fact is None else fact.source_type,
             "relied_upon": relied,
         }
     return summary
+
+
+def _coverage(profile: BusinessProfile) -> dict[str, Any]:
+    fact = profile.facts.get("kind_of_business")
+    provided = fact.value if fact is not None and isinstance(fact.value, str) and fact.value.strip() else None
+    relied, value = profile.confirmed_value("kind_of_business")
+    return {
+        "kind_of_business": provided,
+        "kind_covered": None if provided is None else provided in COVERED_KINDS,
+        "covered_kinds": COVERED_KINDS,
+        # The engine still evaluated these rules, but no candidate rule exists for the
+        # confirmed kind of business, so their result is not a regulatory conclusion.
+        "outside_catalogue_requirements": KIND_DEPENDENT_RULES if relied and value not in COVERED_KINDS else [],
+    }
+
+
+def _next_actions(profile: BusinessProfile, dossier: ReadinessDossier) -> list[dict[str, Any]]:
+    """The ORBIX app's clarification questions for facts that the candidate rules depend on."""
+    actions: list[dict[str, Any]] = []
+    for issue in build_clarification_issues(profile, dossier.requirements, SOURCES):
+        question = issue.recommended_question
+        if issue.related_requirement_ids and question and all(action["question"] != question for action in actions):
+            actions.append({
+                "question": question,
+                "reason": issue.description,
+                "requirement_ids": issue.related_requirement_ids,
+            })
+    return actions
 
 
 def assess(answers_json: str) -> str:
@@ -115,6 +156,8 @@ def assess(answers_json: str) -> str:
         "dossier": dossier.model_dump(mode="json"),
         "facts": _fact_summary(profile),
         "schedule_1_unresolved": profile.schedule_1_unresolved(),
+        "coverage": _coverage(profile),
+        "next_actions": _next_actions(profile, dossier),
     })
 
 
@@ -146,22 +189,33 @@ def catalogue_summary() -> str:
     statuses: dict[str, int] = {}
     for source in SOURCES:
         statuses[source.verification_status.value] = statuses.get(source.verification_status.value, 0) + 1
-    return json.dumps({"rules": len(RULES), "sources": len(SOURCES), "source_statuses": statuses})
+    return json.dumps({
+        "rules": len(RULES), "sources": len(SOURCES), "source_statuses": statuses,
+        "requirement_ids": [rule.requirement_id for rule in RULES],
+    })
+
+
+def _schedule_1_reference() -> dict[str, str] | None:
+    sources = {source.source_id: source for source in SOURCES}
+    for rule in RULES:
+        if any(condition.field_id == "schedule_1_matches" for condition in rule.conditions):
+            for source_id in rule.source_ids:
+                section = rule.source_sections.get(source_id, "")
+                source = sources.get(source_id)
+                if "Schedule 1" in section and source is not None and source.official_url:
+                    return {"title": source.title, "url": source.official_url, "section": section}
+    return None
 
 
 def form_metadata() -> str:
     """Form choices taken from the engine and catalogue rather than repeated in the page."""
-    kinds = sorted({
-        condition.value
-        for rule in RULES for condition in rule.conditions
-        if condition.field_id == "kind_of_business" and condition.operator.value == "eq"
-    })
     return json.dumps({
         "application_contexts": [context.value for context in ApplicationContext],
-        "kinds_of_business": kinds,
+        "kinds_of_business": COVERED_KINDS,
         "schedule_1_criteria": [
             {"code": criterion.value, "name": criterion.name.replace("_", " ").capitalize()}
             for criterion in Schedule1Criterion
         ],
         "schedule_1_states": [state.value for state in Schedule1State],
+        "schedule_1_reference": _schedule_1_reference(),
     })
