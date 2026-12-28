@@ -1,0 +1,14 @@
+{
+  "copied_files": [
+    "orbix/__init__.py",
+    "orbix/catalog.py",
+    "orbix/database_safety.py",
+    "orbix/domain.py",
+    "orbix/dossier.py",
+    "orbix/scenario.py",
+    "data/rules.json",
+    "data/sources.json",
+    "data/demo_profile.json"
+  ],
+  "bridge": "orbix_web.py"
+}

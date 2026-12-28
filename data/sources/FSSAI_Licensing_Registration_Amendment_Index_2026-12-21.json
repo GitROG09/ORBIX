@@ -1,0 +1,24 @@
+{
+  "source_id": "FSSAI-LR-AMENDMENT-INDEX-2026-12-21",
+  "official_page_url": "https://www.fssai.gov.in/food-law/regulations/amendments/licensing-registration",
+  "retrieved_on": "2026-12-21",
+  "component_asset_url": "https://www.fssai.gov.in/assets/LicensingRegistrationAmendments-s0uHryQ_.js",
+  "component_asset_sha256": "7c10ec55245433a9903f1e6dc77c2856e9dbadec16ebc667d45718b4252be0b5",
+  "listed_2026_entries": [
+    {
+      "number": 4,
+      "date": "2026-03-10",
+      "title": "Food Safety and Standards (Licensing and Registration of Food Businesses) Amendment Regulations, 2026",
+      "official_document_url": "https://www.fssai.gov.in/docs/food-law/regulations/amendments/licensing-registration/1_Notification%20dt%2010_03_2026.pdf"
+    },
+    {
+      "number": 5,
+      "date": "2026-06-23",
+      "title": "Food Safety and Standards (Licensing and Registration of Food Businesses) Second Amendment Regulations, 2026",
+      "official_document_url": "https://www.fssai.gov.in/docs/food-law/regulations/amendments/licensing-registration/273797.pdf"
+    }
+  ],
+  "latest_listed_2026_amendment": "2026-06-23",
+  "no_later_2026_licensing_registration_entry_found": true,
+  "scope_note": "This snapshot records the official amendment index listing as retrieved. It is not a substitute for inspecting the regulations or amendments themselves."
+}

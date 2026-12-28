@@ -1,0 +1,53 @@
+[
+  {
+    "rule_id": "DEMO-RULE-PATH-ALPHA",
+    "requirement_id": "DEMO-REQ-PATH-ALPHA",
+    "description": "Synthetic demo-only check for the alpha scenario path.",
+    "conditions": [
+      {
+        "field_id": "scenario_path",
+        "operator": "eq",
+        "value": "alpha"
+      }
+    ],
+    "source_ids": [
+      "SYNTHETIC-DEMO-SOURCE"
+    ],
+    "synthetic": true,
+    "verification_status": "verified"
+  },
+  {
+    "rule_id": "DEMO-RULE-PATH-BETA",
+    "requirement_id": "DEMO-REQ-PATH-BETA",
+    "description": "Synthetic demo-only check for the beta scenario path.",
+    "conditions": [
+      {
+        "field_id": "scenario_path",
+        "operator": "eq",
+        "value": "beta"
+      }
+    ],
+    "source_ids": [
+      "SYNTHETIC-DEMO-SOURCE"
+    ],
+    "synthetic": true,
+    "verification_status": "verified"
+  },
+  {
+    "rule_id": "DEMO-RULE-CONDITION",
+    "requirement_id": "DEMO-REQ-CONDITION",
+    "description": "Synthetic demo-only check that distinguishes a false condition from missing information.",
+    "conditions": [
+      {
+        "field_id": "demo_condition",
+        "operator": "eq",
+        "value": true
+      }
+    ],
+    "source_ids": [
+      "SYNTHETIC-DEMO-SOURCE"
+    ],
+    "synthetic": true,
+    "verification_status": "verified"
+  }
+]

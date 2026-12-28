@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval' 'unsafe-eval'; connect-src 'self' https://cdn.jsdelivr.net; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="description" content="ORBIX: deterministic, source-backed FSSAI regulatory readiness for small food businesses. EY Techathon 7.0, Problem Statement 3, Team KAIROS.">
+  <title>ORBIX · Regulatory readiness for every food business</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="https://cdn.jsdelivr.net/pyodide/v0.29.5/full/pyodide.js" integrity="sha384-VR47TfKeAmT7vMej7bwOVg0tHTQLLGMSIpsXtFMCZG5OpKZSIXoSLtGY//qHcxc6" crossorigin="anonymous" defer></script>
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#try">Skip to the readiness check</a>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">O</span>ORBIX</a>
+      <nav class="site-nav" aria-label="Sections">
+        <a href="#problem">Problem</a>
+        <a href="#principles">Principles</a>
+        <a href="#try">Try it</a>
+        <a href="#how">How it works</a>
+        <a href="#full-app">Full app</a>
+        <a href="#limits">Limitations</a>
+        <a href="https://github.com/GitROG09/ORBIX">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="eyebrow">EY Techathon 7.0 · Problem Statement 3 · AI for Every Business</p>
+      <h1 id="hero-title">ORBIX</h1>
+      <p class="tagline">Intelligence that connects the dots.</p>
+      <p class="lead">ORBIX helps a small food business work out which FSSAI registration or licence path may apply, what is still unknown, and which documents to prepare. Every applicability finding comes from deterministic rules linked to official sources, never from an AI guess.</p>
+      <div class="actions">
+        <a class="button primary" href="#try">Try the readiness check</a>
+        <a class="button secondary" href="https://github.com/GitROG09/ORBIX">View the code on GitHub</a>
+      </div>
+      <p class="team">Team KAIROS · Gitesh Patil · Vaibhavi Khilare</p>
+    </section>
+
+    <section id="problem" aria-labelledby="problem-title">
+      <p class="eyebrow">The problem</p>
+      <h2 id="problem-title">Compliance is hardest for the smallest businesses</h2>
+      <div class="grid">
+        <div class="card"><h3>Many paths, few signposts</h3><p>Registration, State licence and Central licence depend on turnover, kind of business, the Schedule 1 categories and whether the business is new or existing.</p></div>
+        <div class="card"><h3>The rules change</h3><p>FSSAI revised its turnover thresholds for new applications from 1 April 2026. Advice that was right last year can now be wrong.</p></div>
+        <div class="card"><h3>Confident answers are not enough</h3><p>A generic chatbot can sound certain while guessing. A business owner needs to know what is established, what is missing and where each rule comes from.</p></div>
+      </div>
+    </section>
+
+    <section id="principles" aria-labelledby="principles-title">
+      <p class="eyebrow">Our approach</p>
+      <h2 id="principles-title">How ORBIX stays trustworthy</h2>
+      <div class="grid">
+        <div class="card"><h3>Deterministic decisions</h3><p>Applicability is computed by code from configured rules. The same confirmed facts always give the same result.</p></div>
+        <div class="card"><h3>Sources first</h3><p>Every rule cites official FSSAI or FoSCoS sources. A missing, unverified or secondary source blocks a conclusion.</p></div>
+        <div class="card"><h3>Unknown is not “no”</h3><p>Missing, approximate or unconfirmed facts leave a requirement unresolved instead of being treated as false.</p></div>
+        <div class="card"><h3>People confirm facts</h3><p>Facts from conversations or documents stay candidates until a person confirms them. Each Schedule 1 item needs a named reviewer and a reason.</p></div>
+        <div class="card"><h3>AI assists, never decides</h3><p>A language model may only propose candidate facts. The default build uses a deterministic demo provider; no live model is connected.</p></div>
+        <div class="card"><h3>No false authority</h3><p>ORBIX never submits applications or claims government approval. Its output is a readiness draft for human review.</p></div>
+      </div>
+    </section>
+
+    <section id="try" aria-labelledby="try-title">
+      <p class="eyebrow">Live demo</p>
+      <h2 id="try-title">Try the ORBIX readiness check</h2>
+      <p class="lead">This runs the actual ORBIX rule engine, the same Python code as the full app, inside your browser using Pyodide. Nothing you enter leaves your browser or is stored.</p>
+      <div id="engine-status" class="engine-status" role="status" aria-live="polite">
+        <span class="dot" aria-hidden="true"></span><span id="engine-status-text">Loading the ORBIX engine…</span>
+        <button id="retry-engine" class="secondary" type="button" hidden>Try again</button>
+      </div>
+      <div class="presets" id="presets">
+        <span class="muted small">Fictional samples:</span>
+        <button class="chip" type="button" data-preset="registration" disabled>New manufacturer · ₹1 crore</button>
+        <button class="chip" type="button" data-preset="state" disabled>New manufacturer · ₹20 crore</button>
+        <button class="chip" type="button" data-preset="central" disabled>New manufacturer · ₹60 crore</button>
+        <button class="chip" type="button" data-preset="dairy" disabled>Dairy unit (Schedule 1)</button>
+        <button class="chip" type="button" data-preset="existing" disabled>Existing food business</button>
+        <button class="chip" type="button" data-preset="approximate" disabled>Approximate turnover</button>
+      </div>
+      <div class="workspace">
+        <form id="readiness-form" class="card" novalidate>
+          <fieldset>
+            <legend>Application</legend>
+            <div class="field">
+              <label for="application_context">Application type</label>
+              <select id="application_context" name="application_context" disabled>
+                <option value="">Not provided</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="application_date">Intended application date</label>
+              <input id="application_date" name="application_date" type="date" disabled>
+              <span class="hint">The revised turnover bands apply to new applications dated on or after 2026-04-01.</span>
+            </div>
+            <div class="field">
+              <label for="kind_of_business">FoSCoS kind of business</label>
+              <select id="kind_of_business" name="kind_of_business" disabled>
+                <option value="">Not provided</option>
+              </select>
+              <span class="hint">The catalogue only has candidate rules for the listed kinds of business.</span>
+            </div>
+            <div class="field" id="kind_other_field" hidden>
+              <label for="kind_of_business_other">Other kind of business</label>
+              <input id="kind_of_business_other" type="text" maxlength="120" autocomplete="off">
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Annual turnover</legend>
+            <div class="field">
+              <label for="annual_turnover">Annual turnover (₹)</label>
+              <input id="annual_turnover" name="annual_turnover" type="number" min="0" step="1" inputmode="numeric" placeholder="e.g. 10000000" disabled>
+              <span class="hint" id="turnover_display">Not provided</span>
+            </div>
+            <div class="field">
+              <label for="turnover_precision">Precision</label>
+              <select id="turnover_precision" name="turnover_precision" disabled>
+                <option value="exact">Exact amount</option>
+                <option value="approximate">Approximate (ORBIX will not rely on it)</option>
+              </select>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Schedule 1 screen (items I–X)</legend>
+            <p class="hint">Review each item against Schedule 1 of the Licensing and Registration Regulations. An item counts only with a reviewer and a reason.</p>
+            <div class="schedule-table" id="schedule_1_rows"></div>
+            <div class="field">
+              <label for="schedule_1_reviewer">Reviewer name</label>
+              <input id="schedule_1_reviewer" type="text" maxlength="120" autocomplete="off" disabled>
+            </div>
+            <div class="field">
+              <label for="schedule_1_basis">Reason or source reference</label>
+              <input id="schedule_1_basis" type="text" maxlength="300" autocomplete="off" disabled>
+            </div>
+            <button id="mark_not_applicable" class="secondary" type="button" disabled>Mark unreviewed items “not applicable”</button>
+          </fieldset>
+          <fieldset>
+            <legend>Confirm</legend>
+            <label class="checkbox"><input id="confirm" type="checkbox" disabled><span>I confirm these answers for this assessment. Fictional answers are fine; nothing is stored or sent.</span></label>
+            <details>
+              <summary class="small">Assessment date (optional)</summary>
+              <div class="field">
+                <label for="assessment_date">Assess as of</label>
+                <input id="assessment_date" type="date" disabled>
+                <span class="hint">Defaults to today in India. Past dates give a historical assessment; future dates are labelled simulations.</span>
+              </div>
+            </details>
+          </fieldset>
+          <div class="form-actions">
+            <button id="evaluate" class="primary" type="submit" disabled>Evaluate with ORBIX</button>
+            <button id="clear" class="secondary" type="button" disabled>Clear answers</button>
+          </div>
+        </form>
+        <div id="results" class="result-stack" aria-live="polite">
+          <div class="card muted">Results appear here once the engine has loaded.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" aria-labelledby="how-title">
+      <p class="eyebrow">How it works</p>
+      <h2 id="how-title">From conversation to a readiness dossier</h2>
+      <div class="grid">
+        <div class="card"><span class="step-number">1</span><h3>Talk or type</h3><p>The owner describes the business in plain language, typed or spoken through the browser’s speech recognition.</p></div>
+        <div class="card"><span class="step-number">2</span><h3>Confirm the facts</h3><p>Statements and uploaded documents become candidate facts with their source recorded. The owner confirms, corrects or rejects each one.</p></div>
+        <div class="card"><span class="step-number">3</span><h3>Evaluate</h3><p>The rule engine checks confirmed facts against source-backed FSSAI candidate rules: turnover bands, kind of business, application date and the Schedule 1 screen.</p></div>
+        <div class="card"><span class="step-number">4</span><h3>Prepare evidence</h3><p>A document checklist separates required, conditional and unresolved items. Uploaded evidence is linked and reviewed, never treated as authenticated.</p></div>
+        <div class="card"><span class="step-number">5</span><h3>Readiness dossier</h3><p>Findings, sources, open questions, evidence status and audit history export as a JSON or PDF draft for human review.</p></div>
+      </div>
+      <div class="card built-with">
+        <h3>Built with</h3>
+        <p>Python, NiceGUI, Pydantic, SQLite, PyMuPDF and ReportLab. Business profiles are isolated per browser-tab grant, every change is versioned and audited, and the test suite of over 600 automated tests runs only against disposable databases.</p>
+      </div>
+    </section>
+
+    <section id="full-app" aria-labelledby="full-title">
+      <p class="eyebrow">Full application</p>
+      <h2 id="full-title">Run the complete ORBIX app</h2>
+      <p>GitHub Pages hosts static files only, so this page runs the rule engine on its own. The full application adds conversational intake with optional voice input, document upload with local text extraction, several business profiles, a review centre, source governance, scenario comparison, dossier export and audit history. It runs locally with Python 3.11 or later:</p>
+      <pre><code>git clone https://github.com/GitROG09/ORBIX.git
+cd ORBIX
+python -m pip install -r requirements.txt
+python main.py</code></pre>
+      <p>Then open <code>http://127.0.0.1:8080</code>. The app starts with a fictional demo business, Sahyadri Foods Manufacturing LLP.</p>
+    </section>
+
+    <section id="limits" aria-labelledby="limits-title">
+      <p class="eyebrow">Be clear about the boundary</p>
+      <h2 id="limits-title">Limitations</h2>
+      <div class="card">
+        <ul>
+          <li>The catalogue holds a small set of source-backed FSSAI candidate rules. It is not a complete regulatory catalogue and does not determine a final licence.</li>
+          <li>“Not applicable” means a candidate rule’s conditions are not met. It does not mean that no registration or licence is needed.</li>
+          <li>Candidate findings require human review. Sources are dated; legal currency after their review dates is not established.</li>
+          <li>The FSSAI journey was selected by the team as a demonstration journey.</li>
+          <li>The default build connects no live AI model. Conversation responses come from a deterministic demo provider.</li>
+          <li>This page stores nothing. Conversations, documents and saved profiles are available only in the full app.</li>
+          <li>ORBIX is not legal advice and is not affiliated with FSSAI.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="inner">
+      <strong>ORBIX · Team KAIROS · EY Techathon 7.0</strong>
+      <span class="muted small">Gitesh Patil · Vaibhavi Khilare · <a href="https://github.com/GitROG09/ORBIX">Source code on GitHub</a></span>
+      <span class="muted small">ORBIX is a prototype. It does not submit applications and does not grant or imply government approval. The in-page engine uses Pyodide v0.29.5 from jsDelivr.</span>
+    </div>
+  </footer>
+</body>
+</html>

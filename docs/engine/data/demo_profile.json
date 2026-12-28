@@ -1,0 +1,176 @@
+{
+  "profile_id": "sahyadri-foods-demo",
+  "profile_version": 1,
+  "business_name": "Sahyadri Foods Manufacturing LLP",
+  "is_synthetic": true,
+  "facts": {
+    "business_name": {
+      "field_id": "business_name",
+      "value": "Sahyadri Foods Manufacturing LLP",
+      "status": "extracted",
+      "source_type": "synthetic_demo",
+      "source_reference": "Master prompt synthetic demonstration profile",
+      "extraction_method": "provided_synthetic_example",
+      "requires_confirmation": true
+    },
+    "business_constitution": {
+      "field_id": "business_constitution",
+      "value": "Limited Liability Partnership",
+      "status": "extracted",
+      "source_type": "synthetic_demo",
+      "source_reference": "Master prompt synthetic demonstration profile",
+      "extraction_method": "provided_synthetic_example",
+      "requires_confirmation": true
+    },
+    "premises_address": {
+      "field_id": "premises_address",
+      "value": "Pune, Maharashtra, India",
+      "status": "extracted",
+      "source_type": "synthetic_demo",
+      "source_reference": "Master prompt synthetic demonstration profile",
+      "extraction_method": "provided_synthetic_example",
+      "requires_confirmation": true
+    },
+    "premises_count": {
+      "field_id": "premises_count",
+      "value": 1,
+      "status": "extracted",
+      "source_type": "synthetic_demo",
+      "source_reference": "Master prompt synthetic demonstration profile",
+      "extraction_method": "provided_synthetic_example",
+      "requires_confirmation": true
+    },
+    "business_activity": {
+      "field_id": "business_activity",
+      "value": "Food manufacturing",
+      "status": "extracted",
+      "source_type": "synthetic_demo",
+      "source_reference": "Master prompt synthetic demonstration profile",
+      "extraction_method": "provided_synthetic_example",
+      "requires_confirmation": true
+    },
+    "product_description": {
+      "field_id": "product_description",
+      "value": "Packaged cereal-based snack products",
+      "status": "extracted",
+      "source_type": "synthetic_demo",
+      "source_reference": "Master prompt synthetic demonstration profile",
+      "extraction_method": "provided_synthetic_example",
+      "requires_confirmation": true
+    },
+    "annual_turnover": {
+      "field_id": "annual_turnover",
+      "value": 10000000,
+      "status": "extracted",
+      "source_type": "synthetic_demo",
+      "source_reference": "Master prompt synthetic demonstration profile; numeric INR",
+      "extraction_method": "provided_synthetic_example",
+      "requires_confirmation": true
+    },
+    "production_capacity": {
+      "field_id": "production_capacity",
+      "value": null,
+      "status": "missing",
+      "source_type": "synthetic_demo",
+      "requires_confirmation": true
+    },
+    "existing_fssai_status": {
+      "field_id": "existing_fssai_status",
+      "value": null,
+      "status": "missing",
+      "source_type": "synthetic_demo",
+      "requires_confirmation": true
+    },
+    "manufacturing_process": {
+      "field_id": "manufacturing_process",
+      "value": null,
+      "status": "missing",
+      "source_type": "synthetic_demo",
+      "requires_confirmation": true
+    },
+    "product_category": {
+      "field_id": "product_category",
+      "value": null,
+      "status": "missing",
+      "source_type": "synthetic_demo",
+      "requires_confirmation": true
+    },
+    "layout_plan_availability": {
+      "field_id": "layout_plan_availability",
+      "value": null,
+      "status": "missing",
+      "source_type": "synthetic_demo",
+      "requires_confirmation": true
+    },
+    "machinery_list_availability": {
+      "field_id": "machinery_list_availability",
+      "value": null,
+      "status": "missing",
+      "source_type": "synthetic_demo",
+      "requires_confirmation": true
+    },
+    "water_report_availability": {
+      "field_id": "water_report_availability",
+      "value": null,
+      "status": "missing",
+      "source_type": "synthetic_demo",
+      "requires_confirmation": true
+    },
+    "technical_person": {
+      "field_id": "technical_person",
+      "value": null,
+      "status": "missing",
+      "source_type": "synthetic_demo",
+      "requires_confirmation": true
+    },
+    "premises_possession_evidence": {
+      "field_id": "premises_possession_evidence",
+      "value": null,
+      "status": "missing",
+      "source_type": "synthetic_demo",
+      "requires_confirmation": true
+    },
+    "constitution_evidence": {
+      "field_id": "constitution_evidence",
+      "value": null,
+      "status": "missing",
+      "source_type": "synthetic_demo",
+      "requires_confirmation": true
+    },
+    "application_context": {
+      "field_id": "application_context",
+      "value": null,
+      "status": "missing",
+      "source_type": "synthetic_demo",
+      "requires_confirmation": true
+    },
+    "application_date": {
+      "field_id": "application_date",
+      "value": null,
+      "status": "missing",
+      "source_type": "synthetic_demo",
+      "requires_confirmation": true
+    },
+    "kind_of_business": {
+      "field_id": "kind_of_business",
+      "value": null,
+      "status": "missing",
+      "source_type": "synthetic_demo",
+      "requires_confirmation": true
+    },
+    "schedule_1_criteria": {
+      "field_id": "schedule_1_criteria",
+      "value": null,
+      "status": "missing",
+      "source_type": "synthetic_demo",
+      "requires_confirmation": true
+    },
+    "schedule_1_screen": {
+      "field_id": "schedule_1_screen",
+      "value": {},
+      "status": "missing",
+      "source_type": "synthetic_demo",
+      "requires_confirmation": true
+    }
+  }
+}

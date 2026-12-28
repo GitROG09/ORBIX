@@ -4,3 +4,5 @@ __pycache__/
 *.py[cod]
 .env
 data/*.sqlite3
+data/evidence/
+data/generated/

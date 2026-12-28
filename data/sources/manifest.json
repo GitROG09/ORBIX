@@ -1,0 +1,41 @@
+{
+  "verified_on": "2026-12-21",
+  "source_documents": [
+    {
+      "source_id": "FSSAI-LR-CONSOLIDATED-2026-12-04",
+      "official_url": "https://www.fssai.gov.in/docs/food-law/regulations/Comp_Licensing_Registration_Version_III_04_12_2026.pdf",
+      "sha256": "90b558d0dab0f6f77229ea19fb0bc93251efa7c0c203c9440eef1a5473e8ae02"
+    },
+    {
+      "source_id": "FSSAI-TURNOVER-ORDER-2026-03-13",
+      "official_url": "https://fssai.gov.in/docs/advisory-order/69b4054bb6cd6Order%20dated%2013thMarch2026_Revised%20Turnover%20threshold.pdf",
+      "sha256": "5b28f6e8306dcfbfa957e709b6c8f51f44be485ebe9cf600c6b040f8b8280d90"
+    },
+    {
+      "source_id": "FSSAI-LR-FAQ-2026-03-27-RETRIEVED-2026-12-21",
+      "official_url": "https://fssai.gov.in/docs/whatsnew/advisories-orders/69c6a23234827order_27032026.pdf",
+      "sha256": "fc54f79fc0f1baee36fbc39d11e8d376a84655441c25b88ba51f4d2633756f56"
+    },
+    {
+      "source_id": "FOSCOS-KOB-ELIGIBILITY-2026-04-01",
+      "official_url": "https://foscos.fssai.gov.in/public/assets/docs/Revised_2ndApril2026KindofBusinessEligibility.pdf",
+      "sha256": "d066f7e7284a600abe3438ad9a5ac3a2098e799433446e113b6f9288e4668c85"
+    },
+    {
+      "source_id": "FOSCOS-MANUFACTURER-GUIDE",
+      "official_url": "https://foscos.fssai.gov.in/assets/docs/fbo/HowtoapplyforManufacturerlicense.pdf",
+      "sha256": "f2c5d24b7a3cef7dcb17b54ecdbbb6961e1ba1efe986654ce120bf3af20c616b"
+    }
+  ],
+  "amendment_index_snapshot": "data/sources/FSSAI_Licensing_Registration_Amendment_Index_2026-12-21.json",
+  "hash_discrepancies": [
+    {
+      "pre_existing_source_id": "FSSAI-LR-FAQ-2026-03-27",
+      "fresh_retrieval_source_id": "FSSAI-LR-FAQ-2026-03-27-RETRIEVED-2026-12-21",
+      "pre_existing_sha256": "fc54f79fc0f1baee36fbc39d11d8e376a84655441c25b88ba51f4d2633756f56",
+      "fresh_retrieval_sha256": "fc54f79fc0f1baee36fbc39d11e8d376a84655441c25b88ba51f4d2633756f56",
+      "note": "The original source record and verification status were preserved; active rules cite the fresh inspected retrieval."
+    }
+  ],
+  "retention_note": "Official PDFs were downloaded and inspected, but full documents are not retained in this repository. Use the official URLs and SHA-256 values to identify the reviewed versions."
+}

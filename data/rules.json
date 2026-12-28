@@ -1,1 +1,287 @@
-[]
+[
+  {
+    "rule_id": "fssai-lr-schedule-1-central-candidate",
+    "requirement_id": "FSSAI-LR-SCHEDULE-1-CENTRAL-CANDIDATE",
+    "description": "A human-confirmed match to any listed Schedule 1 item is a candidate indicator for Central Licensing Authority jurisdiction. Verify the item's exact threshold and applicability; this is not a final licensing determination.",
+    "conditions": [
+      {"field_id": "schedule_1_matches", "operator": "ne", "value": []}
+    ],
+    "condition_logic": "any",
+    "conditional": true,
+    "source_ids": [
+      "FSSAI-LR-CONSOLIDATED-2026-12-04",
+      "FSSAI-LR-AMENDMENT-INDEX-2026-12-21"
+    ],
+    "source_sections": {
+      "FSSAI-LR-CONSOLIDATED-2026-12-04": "Regulation 2.1.2(3)-(4), p. 5; Schedule 1 items I-X, p. 11",
+      "FSSAI-LR-AMENDMENT-INDEX-2026-12-21": "Official licensing-registration amendment index snapshot retrieved 2026-12-21"
+    },
+    "human_review_required": true,
+    "verification_status": "verified"
+  },
+  {
+    "rule_id": "fssai-lr-registration-turnover-candidate",
+    "requirement_id": "FSSAI-LR-REGISTRATION-TURNOVER-CANDIDATE",
+    "description": "For a confirmed General manufacturing kind of business, annual turnover up to INR 1.5 crore is a Registration-category candidate only for a new application dated on or after 2026-04-01 and after a complete Schedule 1 screen finds no Central Licensing criterion. Other kind-of-business criteria and the authority's current process still require human review.",
+    "conditions": [
+      {"field_id": "application_context", "operator": "eq", "value": "new_application"},
+      {"field_id": "application_date", "operator": "gte", "value": "2026-04-01"},
+      {"field_id": "kind_of_business", "operator": "eq", "value": "general_manufacturing"},
+      {"field_id": "schedule_1_no_central_match", "operator": "eq", "value": true},
+      {"field_id": "annual_turnover", "operator": "lte", "value": 15000000}
+    ],
+    "condition_logic": "all",
+    "conditional": true,
+    "source_ids": [
+      "FSSAI-TURNOVER-ORDER-2026-03-13",
+      "FSSAI-LR-FAQ-2026-03-27-RETRIEVED-2026-12-21",
+      "FOSCOS-KOB-ELIGIBILITY-2026-04-01",
+      "FSSAI-LR-CONSOLIDATED-2026-12-04",
+      "FSSAI-LR-AMENDMENT-INDEX-2026-12-21"
+    ],
+    "source_sections": {
+      "FSSAI-TURNOVER-ORDER-2026-03-13": "Page 1, paragraphs 3-5",
+      "FSSAI-LR-FAQ-2026-03-27-RETRIEVED-2026-12-21": "Page 2, Q2",
+      "FOSCOS-KOB-ELIGIBILITY-2026-04-01": "Pages 2-3, General manufacturing turnover criteria and covered food categories",
+      "FSSAI-LR-CONSOLIDATED-2026-12-04": "Regulation 2.1.2(3)-(4), p. 5; Schedule 1, p. 11",
+      "FSSAI-LR-AMENDMENT-INDEX-2026-12-21": "Official licensing-registration amendment index snapshot retrieved 2026-12-21"
+    },
+    "effective_date": "2026-04-01",
+    "human_review_required": true,
+    "verification_status": "verified"
+  },
+  {
+    "rule_id": "fssai-lr-state-license-turnover-candidate",
+    "requirement_id": "FSSAI-LR-STATE-LICENSE-TURNOVER-CANDIDATE",
+    "description": "For a confirmed General manufacturing kind of business, annual turnover above INR 1.5 crore and up to INR 50 crore is a State License-category candidate only for a new application dated on or after 2026-04-01 and after a complete Schedule 1 screen finds no Central Licensing criterion. Other kind-of-business criteria and the authority's current process still require human review.",
+    "conditions": [
+      {"field_id": "application_context", "operator": "eq", "value": "new_application"},
+      {"field_id": "application_date", "operator": "gte", "value": "2026-04-01"},
+      {"field_id": "kind_of_business", "operator": "eq", "value": "general_manufacturing"},
+      {"field_id": "schedule_1_no_central_match", "operator": "eq", "value": true},
+      {"field_id": "annual_turnover", "operator": "gt", "value": 15000000},
+      {"field_id": "annual_turnover", "operator": "lte", "value": 500000000}
+    ],
+    "condition_logic": "all",
+    "conditional": true,
+    "source_ids": [
+      "FSSAI-TURNOVER-ORDER-2026-03-13",
+      "FSSAI-LR-FAQ-2026-03-27-RETRIEVED-2026-12-21",
+      "FOSCOS-KOB-ELIGIBILITY-2026-04-01",
+      "FSSAI-LR-CONSOLIDATED-2026-12-04",
+      "FSSAI-LR-AMENDMENT-INDEX-2026-12-21"
+    ],
+    "source_sections": {
+      "FSSAI-TURNOVER-ORDER-2026-03-13": "Page 1, paragraphs 3-5",
+      "FSSAI-LR-FAQ-2026-03-27-RETRIEVED-2026-12-21": "Page 2, Q2",
+      "FOSCOS-KOB-ELIGIBILITY-2026-04-01": "Pages 2-3, General manufacturing turnover criteria and covered food categories",
+      "FSSAI-LR-CONSOLIDATED-2026-12-04": "Regulation 2.1.2(3)-(4), p. 5; Schedule 1, p. 11",
+      "FSSAI-LR-AMENDMENT-INDEX-2026-12-21": "Official licensing-registration amendment index snapshot retrieved 2026-12-21"
+    },
+    "effective_date": "2026-04-01",
+    "human_review_required": true,
+    "verification_status": "verified"
+  },
+  {
+    "rule_id": "fssai-lr-central-license-turnover-candidate",
+    "requirement_id": "FSSAI-LR-CENTRAL-LICENSE-TURNOVER-CANDIDATE",
+    "description": "For a confirmed General manufacturing kind of business, annual turnover above INR 50 crore is a Central License-category candidate only for a new application dated on or after 2026-04-01 and after a complete Schedule 1 screen finds no Central Licensing criterion. Other kind-of-business criteria and the authority's current process still require human review.",
+    "conditions": [
+      {"field_id": "application_context", "operator": "eq", "value": "new_application"},
+      {"field_id": "application_date", "operator": "gte", "value": "2026-04-01"},
+      {"field_id": "kind_of_business", "operator": "eq", "value": "general_manufacturing"},
+      {"field_id": "schedule_1_no_central_match", "operator": "eq", "value": true},
+      {"field_id": "annual_turnover", "operator": "gt", "value": 500000000}
+    ],
+    "condition_logic": "all",
+    "conditional": true,
+    "source_ids": [
+      "FSSAI-TURNOVER-ORDER-2026-03-13",
+      "FSSAI-LR-FAQ-2026-03-27-RETRIEVED-2026-12-21",
+      "FOSCOS-KOB-ELIGIBILITY-2026-04-01",
+      "FSSAI-LR-CONSOLIDATED-2026-12-04",
+      "FSSAI-LR-AMENDMENT-INDEX-2026-12-21"
+    ],
+    "source_sections": {
+      "FSSAI-TURNOVER-ORDER-2026-03-13": "Page 1, paragraphs 3-5",
+      "FSSAI-LR-FAQ-2026-03-27-RETRIEVED-2026-12-21": "Page 2, Q2",
+      "FOSCOS-KOB-ELIGIBILITY-2026-04-01": "Pages 2-3, General manufacturing turnover criteria and covered food categories",
+      "FSSAI-LR-CONSOLIDATED-2026-12-04": "Regulation 2.1.2(3)-(4), p. 5; Schedule 1, p. 11",
+      "FSSAI-LR-AMENDMENT-INDEX-2026-12-21": "Official licensing-registration amendment index snapshot retrieved 2026-12-21"
+    },
+    "effective_date": "2026-04-01",
+    "human_review_required": true,
+    "verification_status": "verified"
+  },
+  {
+    "rule_id": "fssai-lr-milling-state-license-candidate",
+    "requirement_id": "FSSAI-LR-GRAINS-CEREALS-PULSES-MILLING-STATE-CANDIDATE",
+    "description": "FoSCoS lists grains, cereals and pulses milling units as a State License-category candidate without a turnover threshold. This remains conditional on a confirmed kind of business, a new application on or after 2026-04-01, and a complete Schedule 1 screen finding no other Central Licensing criterion.",
+    "conditions": [
+      {"field_id": "application_context", "operator": "eq", "value": "new_application"},
+      {"field_id": "application_date", "operator": "gte", "value": "2026-04-01"},
+      {"field_id": "kind_of_business", "operator": "eq", "value": "grains_cereals_pulses_milling"},
+      {"field_id": "schedule_1_no_central_match", "operator": "eq", "value": true}
+    ],
+    "condition_logic": "all",
+    "conditional": true,
+    "source_ids": [
+      "FOSCOS-KOB-ELIGIBILITY-2026-04-01",
+      "FSSAI-LR-CONSOLIDATED-2026-12-04",
+      "FSSAI-LR-AMENDMENT-INDEX-2026-12-21"
+    ],
+    "source_sections": {
+      "FOSCOS-KOB-ELIGIBILITY-2026-04-01": "Page 2, General manufacturing criteria for grains, cereals and pulses milling units",
+      "FSSAI-LR-CONSOLIDATED-2026-12-04": "Regulation 2.1.2(3)-(4), p. 5; Schedule 1 item V, p. 11",
+      "FSSAI-LR-AMENDMENT-INDEX-2026-12-21": "Official licensing-registration amendment index snapshot retrieved 2026-12-21"
+    },
+    "effective_date": "2026-04-01",
+    "human_review_required": true,
+    "verification_status": "verified"
+  },
+  {
+    "rule_id": "fssai-lr-existing-fbo-migration-review",
+    "requirement_id": "FSSAI-LR-EXISTING-FBO-MIGRATION-REVIEW",
+    "description": "For an existing FBO, the March 2026 FAQ says sufficient time will be provided for migration through FoSCoS but does not state a migration deadline. Do not apply the new-application turnover bands to an existing FBO without current migration guidance.",
+    "conditions": [
+      {"field_id": "application_context", "operator": "eq", "value": "existing_fbo"}
+    ],
+    "condition_logic": "all",
+    "conditional": true,
+    "source_ids": [
+      "FSSAI-LR-FAQ-2026-03-27-RETRIEVED-2026-12-21",
+      "FSSAI-TURNOVER-ORDER-2026-03-13"
+    ],
+    "source_sections": {
+      "FSSAI-LR-FAQ-2026-03-27-RETRIEVED-2026-12-21": "Page 2, Q2",
+      "FSSAI-TURNOVER-ORDER-2026-03-13": "Page 1, paragraphs 3-5"
+    },
+    "effective_date": "2026-04-01",
+    "human_review_required": true,
+    "verification_status": "verified"
+  },
+  {
+    "rule_id": "fssai-lr-general-manufacturing-document-checklist",
+    "requirement_id": "FSSAI-LR-GENERAL-MANUFACTURING-LICENSE-DOCUMENT-CHECKLIST",
+    "description": "Indicative Schedule 2 checklist for a new General manufacturing application proceeding through a State or Central licence. It does not decide whether a licence is required or which authority has jurisdiction; entries remain conditional or unresolved until the route and document-specific facts are reviewed.",
+    "conditions": [
+      {"field_id": "application_context", "operator": "eq", "value": "new_application"},
+      {"field_id": "kind_of_business", "operator": "eq", "value": "general_manufacturing"}
+    ],
+    "condition_logic": "all",
+    "conditional": true,
+    "source_ids": [
+      "FSSAI-LR-CONSOLIDATED-2026-12-04",
+      "FOSCOS-MANUFACTURER-GUIDE"
+    ],
+    "source_sections": {
+      "FSSAI-LR-CONSOLIDATED-2026-12-04": "Regulation 2.1.3, p. 5; Schedule 2 Annexure 2, new State/Central licence application documents, p. 18. Renewal/transfer material on p. 19 is excluded.",
+      "FOSCOS-MANUFACTURER-GUIDE": "Steps 1-9, pp. 1-6; guidance describes selecting State and manufacturer kind of business, completing Form B, uploading relevant documents, paying, and tracking status."
+    },
+    "evidence_requirements": [
+      {
+        "evidence_id": "fssai-license-form-b",
+        "description": "Completed and signed Form B application",
+        "applicability": "required"
+      },
+      {
+        "evidence_id": "processing-unit-layout",
+        "description": "Processing-unit layout plan with dimensions and operation-area allocation",
+        "applicability": "required"
+      },
+      {
+        "evidence_id": "directors-list",
+        "description": "List of directors with full addresses and contact details",
+        "applicability": "unresolved",
+        "condition": "The source names directors; confirm the applicant's legal form and whether this item applies."
+      },
+      {
+        "evidence_id": "equipment-machinery-list",
+        "description": "Equipment and machinery list with quantity, installed capacity, and horsepower",
+        "applicability": "required"
+      },
+      {
+        "evidence_id": "applicant-id-address-proof",
+        "description": "Government-issued identity and address proof for the applicable proprietor, partner, director, or authorised signatory",
+        "applicability": "required"
+      },
+      {
+        "evidence_id": "manufactured-food-category-list",
+        "description": "List of food categories proposed for manufacture",
+        "applicability": "required"
+      },
+      {
+        "evidence_id": "manufacturer-responsible-person-letter",
+        "description": "Manufacturer's authority letter naming responsible and alternate responsible persons",
+        "applicability": "required"
+      },
+      {
+        "evidence_id": "water-ingredient-analysis",
+        "description": "Chemical and bacteriological analysis report for water used as a food ingredient",
+        "applicability": "conditional",
+        "condition": "Only where water is used as an ingredient in food."
+      },
+      {
+        "evidence_id": "premises-possession-proof",
+        "description": "Proof of possession of the premises",
+        "applicability": "required"
+      },
+      {
+        "evidence_id": "business-constitution-document",
+        "description": "Document supporting the applicant's legal constitution",
+        "applicability": "unresolved",
+        "condition": "The appropriate document depends on the confirmed legal form; the source lists examples but does not specify an LLP document."
+      },
+      {
+        "evidence_id": "cooperative-registration-certificate",
+        "description": "Cooperative certificate under the applicable Cooperative Act",
+        "applicability": "conditional",
+        "condition": "Only for cooperative applicants."
+      },
+      {
+        "evidence_id": "relabeler-manufacturer-noc",
+        "description": "No-objection certificate from the manufacturer",
+        "applicability": "conditional",
+        "condition": "Only for relabellers."
+      },
+      {
+        "evidence_id": "food-safety-management-plan",
+        "description": "Food Safety Management System plan or certificate",
+        "applicability": "optional",
+        "condition": "Annexure 2 says 'if any'; it is not treated as universally mandatory here."
+      },
+      {
+        "evidence_id": "dairy-milk-source-plan",
+        "description": "Milk source or procurement plan, including collection-centre locations",
+        "applicability": "conditional",
+        "condition": "Only for milk and milk-products processing units."
+      },
+      {
+        "evidence_id": "meat-raw-material-source",
+        "description": "Source of raw material for meat and meat-processing plants",
+        "applicability": "conditional",
+        "condition": "Only for meat and meat-processing plants."
+      },
+      {
+        "evidence_id": "packaged-water-pesticide-report",
+        "description": "Pesticide-residue report for ingredient water, including source and treatment plan",
+        "applicability": "conditional",
+        "condition": "Only for packaged drinking water, packaged mineral water, or carbonated water units."
+      },
+      {
+        "evidence_id": "recall-plan",
+        "description": "Product recall plan and distribution details",
+        "applicability": "conditional",
+        "condition": "The source says 'wherever applicable'; applicability requires human review."
+      },
+      {
+        "evidence_id": "local-body-and-pollution-nocs",
+        "description": "No-objection certificates from the Municipality/local body and State Pollution Control Board",
+        "applicability": "conditional",
+        "condition": "Annexure 2 states an exception for notified industrial areas; confirm the premises' status and applicable local requirements."
+      }
+    ],
+    "human_review_required": true,
+    "verification_status": "verified"
+  }
+]

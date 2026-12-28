@@ -1,0 +1,46 @@
+[
+  {
+    "source_id": "SYNTHETIC-DEMO-SOURCE",
+    "title": "Synthetic scenario fixture; not a regulatory source",
+    "issuing_authority": "ORBIX demo test data",
+    "document_reference": "data/demo/rules.json",
+    "document_type": "synthetic_test_fixture",
+    "source_kind": "synthetic",
+    "verification_status": "verified",
+    "verification_notes": "Used only when the isolated demo evaluator explicitly allows synthetic rules."
+  },
+  {
+    "source_id": "SYNTHETIC-CONFLICT-A",
+    "title": "SYNTHETIC DEMO ONLY - claim A",
+    "issuing_authority": "ORBIX demo test data",
+    "document_reference": "data/demo/sources.json",
+    "document_type": "synthetic_test_fixture",
+    "source_kind": "synthetic",
+    "verification_status": "verified",
+    "verification_notes": "Fixture integrity only; not a verified regulatory source.",
+    "synthetic_claims": [
+      {
+        "requirement_id": "DEMO-REQ-PATH-ALPHA",
+        "field_id": "scenario_path",
+        "value": "alpha"
+      }
+    ]
+  },
+  {
+    "source_id": "SYNTHETIC-CONFLICT-B",
+    "title": "SYNTHETIC DEMO ONLY - claim B",
+    "issuing_authority": "ORBIX demo test data",
+    "document_reference": "data/demo/sources.json",
+    "document_type": "synthetic_test_fixture",
+    "source_kind": "synthetic",
+    "verification_status": "verified",
+    "verification_notes": "Fixture integrity only; not a verified regulatory source.",
+    "synthetic_claims": [
+      {
+        "requirement_id": "DEMO-REQ-PATH-ALPHA",
+        "field_id": "scenario_path",
+        "value": "beta"
+      }
+    ]
+  }
+]
