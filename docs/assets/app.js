@@ -625,10 +625,10 @@ function factsDetails(facts, scheduleUnresolved) {
   const rows = Object.entries(facts).map(([fieldId, fact]) => {
     const value = fieldId === "schedule_1_screen" ? `${10 - scheduleUnresolved.length} of 10 items resolved` : displayValue(fieldId, fact.value);
     return el("tr", {},
-      el("td", {}, FIELD_LABELS[fieldId] || humanise(fieldId)),
-      el("td", {}, value + (fact.qualifier === "approximate" ? " (approximate)" : "")),
-      el("td", {}, humanise(fact.status)),
-      el("td", {}, el("span", { className: `pill ${fact.relied_upon ? "verified" : "unverified"}` }, fact.relied_upon ? "Relied upon" : "Not relied upon")));
+      el("td", { "data-label": "Fact" }, FIELD_LABELS[fieldId] || humanise(fieldId)),
+      el("td", { "data-label": "Value" }, value + (fact.qualifier === "approximate" ? " (approximate)" : "")),
+      el("td", { "data-label": "Status" }, humanise(fact.status)),
+      el("td", { "data-label": "Used?" }, el("span", { className: `pill ${fact.relied_upon ? "verified" : "unverified"}` }, fact.relied_upon ? "Relied upon" : "Not relied upon")));
   });
   return el("details", { className: "requirement" },
     el("summary", {}, el("span", { className: "title" }, "Facts the engine received")),
@@ -645,11 +645,11 @@ function requirementDetails(item, sources, status) {
     el("div", { className: "table-wrap" }, el("table", {},
       el("thead", {}, el("tr", {}, el("th", {}, "Fact"), el("th", {}, "Rule needs"), el("th", {}, "Confirmed value"), el("th", {}, "Result"), el("th", {}, "Why"))),
       el("tbody", {}, item.condition_evaluations.map((check) => el("tr", {},
-        el("td", {}, FIELD_LABELS[check.field_id] || humanise(check.field_id)),
-        el("td", {}, `${OPERATOR_LABELS[check.operator] || check.operator} ${displayValue(check.field_id, check.expected_value)}`),
-        el("td", {}, displayValue(check.field_id, check.actual_value)),
-        el("td", {}, CONDITION_LABELS[check.status] || humanise(check.status)),
-        el("td", {}, check.explanation))))))) : null;
+        el("td", { "data-label": "Fact" }, FIELD_LABELS[check.field_id] || humanise(check.field_id)),
+        el("td", { "data-label": "Rule needs" }, `${OPERATOR_LABELS[check.operator] || check.operator} ${displayValue(check.field_id, check.expected_value)}`),
+        el("td", { "data-label": "Confirmed value" }, displayValue(check.field_id, check.actual_value)),
+        el("td", { "data-label": "Result" }, CONDITION_LABELS[check.status] || humanise(check.status)),
+        el("td", { "data-label": "Why" }, check.explanation))))))) : null;
   const reasons = item.reasons.length ? el("div", {}, el("h4", {}, "Reasons"), el("ul", {}, item.reasons.map((reason) => el("li", {}, reason)))) : null;
   const sourceItems = item.source_ids.map((sourceId) => {
     const source = sources[sourceId];
