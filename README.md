@@ -51,8 +51,8 @@ confirmation. Results lead with the overall assessment, possible pathways,
 missing information and next actions taken from the app's own clarification
 questions. Collapsible sections then give each rule's condition checks and
 official sources, and the document checklist. A turnover what-if comparison
-and a downloadable JSON dossier, labelled with the assessment date and data
-source, follow. A kind of business that the catalogue does not cover is
+and a downloadable JSON dossier, labelled with the assessment date, data
+source and the statuses as shown on screen, follow. A kind of business that the catalogue does not cover is
 reported as outside the current catalogue rather than as a regulatory
 conclusion.
 

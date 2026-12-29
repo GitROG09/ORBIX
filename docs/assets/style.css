@@ -120,7 +120,8 @@ input[type="text"], input[type="number"], input[type="date"], select { font: inh
 .stepper { display: grid; gap: 14px; }
 .form-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
 .form-head h3 { margin: 0; }
-.demo-badge { display: inline-block; background: #fff3c4; color: #5b4300; border: 1px solid #e6c65a; border-radius: 6px; padding: 3px 8px; font-size: .74rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.demo-badge { display: inline-block; background: #fff3c4; color: #5b4300; border: 1px solid #e6c65a; border-radius: 6px; padding: 3px 8px; font-size: .78rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.optional-summary { cursor: pointer; padding: 10px 0; }
 .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
 .steps button { width: 100%; min-height: 44px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 8px; border-radius: 10px; border: 1px solid var(--border); background: #fff; color: var(--muted); font-weight: 600; text-align: left; }
 .steps .step-num { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--grey-bg); color: var(--ink); font-size: .8rem; font-weight: 800; }

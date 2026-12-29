@@ -86,7 +86,7 @@
       <div class="engine-panel">
         <div id="engine-status" class="engine-status" role="status" aria-live="polite">
           <span class="dot" aria-hidden="true"></span><span id="engine-status-text">Loading the readiness check…</span>
-          <button id="load-engine" class="secondary" type="button">Load the engine now</button>
+          <button id="load-engine" class="secondary" type="button" disabled>Load the engine now</button>
           <button id="retry-engine" class="secondary" type="button" hidden>Try again</button>
         </div>
         <progress id="engine-progress" max="3" value="0" hidden>Loading</progress>
@@ -128,7 +128,7 @@
             <div class="field" id="kind_other_field" hidden>
               <label for="kind_of_business_other">Other kind of business</label>
               <input id="kind_of_business_other" type="text" maxlength="120" autocomplete="off">
-              <span class="hint">This category is outside the current catalogue, so ORBIX will not assess rules that depend on it.</span>
+              <span class="hint" id="kind_other_hint" aria-live="polite">This category is outside the current catalogue, so ORBIX will not assess rules that depend on it.</span>
             </div>
             <div class="field">
               <label for="application_context">Application type</label>
@@ -183,7 +183,7 @@
             <dl id="answer-summary" class="answer-summary"></dl>
             <label class="checkbox"><input id="confirm" type="checkbox" disabled><span>I confirm these answers for this assessment. Fictional answers are fine; nothing is stored or sent.</span></label>
             <details>
-              <summary class="small">Assessment date (optional)</summary>
+              <summary class="small optional-summary">Assessment date (optional)</summary>
               <div class="field">
                 <label for="assessment_date">Assess as of</label>
                 <input id="assessment_date" type="date" disabled>

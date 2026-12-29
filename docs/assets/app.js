@@ -101,6 +101,21 @@ function kindLabel(value) {
   return KIND_LABELS[value] || humanise(value);
 }
 
+// Suggests, never substitutes: free text is only assessed under a catalogue kind if the user picks it.
+function similarCoveredKind(text) {
+  const key = (value) => String(value).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  const wanted = key(text);
+  if (!wanted || !metadata) return null;
+  return metadata.kinds_of_business.find((kind) => key(kind) === wanted || key(kindLabel(kind)) === wanted) || null;
+}
+
+function updateOtherKindHint() {
+  const match = similarCoveredKind($("#kind_of_business_other").value);
+  $("#kind_other_hint").textContent = match
+    ? `This looks like “${kindLabel(match)}”, which is in the catalogue. Choose it from the list above to have it assessed; typed text is treated as a different category.`
+    : "This category is outside the current catalogue, so ORBIX will not assess rules that depend on it.";
+}
+
 function displayValue(fieldId, value) {
   if (value === null || value === undefined || value === "") return "—";
   if (typeof value === "boolean") return value ? "Yes" : "No";
@@ -254,7 +269,7 @@ function buildForm() {
     $("#schedule-1-reference").replaceChildren("Check each item, including its exact wording and capacity thresholds, in the official regulation: ",
       safeLink(reference.url, reference.title), ` (${reference.section}).`);
   }
-  $$("#readiness-form input, #readiness-form select, #readiness-form button, #presets button")
+  $$("#readiness-form input, #readiness-form select, #readiness-form button, #presets button, #load-engine")
     .forEach((control) => { control.disabled = false; });
   showStep(1, false);
   updateScheduleProgress();
@@ -335,6 +350,7 @@ function applyAnswers(answers) {
   $("#kind_of_business").value = known ? kind : OTHER_KIND;
   $("#kind_of_business_other").value = known ? "" : kind;
   $("#kind_other_field").hidden = known;
+  updateOtherKindHint();
   $("#annual_turnover").value = answers.annual_turnover ?? "";
   $("#turnover_precision").value = answers.turnover_precision || "exact";
   $$("#schedule_1_rows select").forEach((select) => {
@@ -502,7 +518,8 @@ function summaryCard(result, source) {
   const kindNote = coverage.kind_covered === false
     ? `ORBIX’s catalogue has no candidate rules for the kind of business “${coverage.kind_of_business}”. ${outside
       ? "Rules that depend on the kind of business were not assessed for it, so their result is not a regulatory conclusion."
-      : "Once confirmed, rules that depend on the kind of business will be marked as outside the catalogue."} Seek human guidance for this category.`
+      : "Once confirmed, rules that depend on the kind of business will be marked as outside the catalogue."} Seek human guidance for this category.${similarCoveredKind(coverage.kind_of_business)
+      ? ` If you meant “${kindLabel(similarCoveredKind(coverage.kind_of_business))}”, choose it from the list so it can be assessed.` : ""}`
     : null;
   const noneMatched = !outside && statuses.length > 0 && statuses.every((status) => status === "inapplicable");
   const covered = metadata.kinds_of_business.map(kindLabel).join("; ");
@@ -720,7 +737,7 @@ function limitationsCard(result, source) {
 }
 
 function exportDossier(result, source) {
-  const { dossier } = result;
+  const { dossier, coverage } = result;
   const fictional = source.kind === "sample";
   const payload = {
     orbix_web_demo_export: {
@@ -730,7 +747,14 @@ function exportDossier(result, source) {
       notice: fictional ? "FICTIONAL DEMO DATA. This is not a real business." : "Answers entered in the ORBIX web demo. ORBIX has not verified them.",
       assessment_date: dossier.assessment_date,
       assessment_type: dossier.assessment_type,
-      catalogue_coverage: result.coverage,
+      headline_as_shown: headline(result),
+      findings_as_shown: dossier.requirements.map((item) => ({
+        requirement_id: item.requirement_id,
+        shown_status: displayStatus(item, coverage) === "outside" ? "outside_catalogue_not_assessed" : item.status,
+        engine_status: item.status,
+      })),
+      status_note: `${STATUS_NOTE} A finding shown as outside_catalogue_not_assessed is not a regulatory conclusion, whatever its engine_status.`,
+      catalogue_coverage: coverage,
       engine: engineInfo,
       disclaimer: "Prototype decision-support draft, not an official determination. ORBIX submits no government application and grants no approval.",
     },
@@ -763,6 +787,7 @@ function bindForm() {
   $("#kind_of_business").addEventListener("change", (event) => {
     $("#kind_other_field").hidden = event.target.value !== OTHER_KIND;
   });
+  $("#kind_of_business_other").addEventListener("input", updateOtherKindHint);
   $$(".steps button").forEach((button) => button.addEventListener("click", () => showStep(Number(button.dataset.step))));
   $("#step-back").addEventListener("click", () => showStep(currentStep - 1));
   $("#step-next").addEventListener("click", () => {
