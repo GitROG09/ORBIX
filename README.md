@@ -12,10 +12,11 @@
 ## Hackathon submission overview
 
 Small food businesses struggle to work out which FSSAI registration or licence
-path applies to them, what information is still missing, and which documents
-to prepare. ORBIX turns a plain-language conversation into a confirmed business
-profile, evaluates it against a small set of source-backed FSSAI candidate rules,
-and produces a readiness dossier for human review.
+path may apply to them, what information is still missing, and which documents
+to prepare. ORBIX turns structured business inputs and a limited plain-language
+conversation into a provenance-aware profile with reviewable facts, evaluates
+that profile against a narrow set of source-backed FSSAI candidate rules, and
+produces a readiness dossier for human review.
 
 - **Deterministic decisions.** Only code evaluates applicability. A language
   model may at most propose candidate facts; the default build connects no live
@@ -34,8 +35,62 @@ There are two ways to see it:
 1. **GitHub Pages demo.** A static page that runs the real ORBIX rule engine in
    the browser and needs no installation.
 2. **Full app.** The NiceGUI application with conversation, document intake,
-   multiple profiles, review, source governance, scenarios, exports and audit
-   history. It runs locally.
+   profile and evidence review, source governance, scenarios, dossier exports
+   and audit history. It runs locally. Some scoped multi-profile capabilities
+   are experimental/backend-only; the README's migration section describes
+   the workflows that remain blocked.
+
+
+## Architecture and implementation boundaries
+
+The implementation is deliberately split between fact collection, deterministic
+evaluation, persistence, and presentation. Conversation or document extraction
+can suggest facts; neither is allowed to decide a regulatory pathway.
+
+| Layer | Implementation | Responsibility |
+|---|---|---|
+| UI and orchestration | `main.py`, `orbix/conversation_ui.py`, scoped UI modules | NiceGUI pages, user actions, review flows and page-level orchestration |
+| Domain and rules | `orbix/domain.py` | Pydantic domain models, fact states, source/rule validation, condition evaluation and Schedule 1 screening |
+| Fact extraction | `orbix/fact_extraction.py` | Limited deterministic English transcript parsing, turnover parsing and correction detection |
+| Conversation boundary | `orbix/conversation.py`, `orbix/providers.py` | Consent-aware message handling, strict provider-payload validation, candidate creation and explicit review; default provider is offline/fake |
+| Evidence | `orbix/evidence.py` | File signature/size checks, SHA-256 duplicate detection, local text extraction, candidate linking and reviewer decisions |
+| Persistence and access | `orbix/database.py`, `orbix/profile_store.py`, `orbix/database_safety.py` | SQLite version history, audit events, optimistic concurrency, scoped capabilities and disposable-test database guards |
+| Decision output | `orbix/workflows.py`, `orbix/dossier.py`, `orbix/exports.py` | Clarification issues, review drafts, readiness dossier and PDF/JSON serialization |
+| Static demo | `docs/`, `orbix/orbix_web.py`, `tools/sync_pages_engine.py` | Pyodide browser bridge and a generated copy of the deterministic engine/catalogue |
+
+### Assessment flow
+
+1. A user supplies typed information, a supported English transcript, or a
+   document. Original conversation text is stored only after explicit consent.
+2. The parser/provider boundary returns candidate facts with source context.
+   Server-side validation rejects unsupported fields and malformed provider
+   output. Document text and extracted values remain untrusted.
+3. A reviewer explicitly confirms or rejects candidates. Conflicts, approximate
+   turnover, incomplete Schedule 1 assessments, and stale profile versions
+   block dependent conclusions.
+4. The domain evaluator checks configured conditions against confirmed facts,
+   rule dependencies, effective dates, and source verification status. Unknown
+   inputs remain unresolved; they are not silently treated as false.
+5. The dossier and exports preserve findings, unresolved items, source
+   references, and review context for a person to inspect.
+
+The rule engine is deterministic; the current conversation implementation is
+not a general-purpose AI assistant. The configured provider interfaces do not
+mean a live LLM or speech backend is available. Browser SpeechRecognition is a
+separate browser capability and its availability and data handling depend on
+the browser.
+
+### Current rule catalogue
+
+The checked-in catalogue is intentionally narrow. It includes a Schedule 1
+Central Licensing candidate, conditional turnover candidates for confirmed
+General manufacturing new applications dated on or after 2026-04-01, a
+conditional grains/cereals/pulses milling State Licence candidate, an
+existing-FBO migration review hold, and an indicative General manufacturing
+Schedule 2 document checklist. Each candidate still requires the specified
+facts, source checks and human review. The catalogue does not classify a
+product from a description or provide a complete licence determination.
+
 
 ## GitHub Pages demo
 
